@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Namieetha R — Futuristic CV</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0d6efd;
+    --secondary: #6610f2;
+    --bg: linear-gradient(135deg, #e6f0ff, #f8f9fa);
+    --text: #1e2a38;
+    --muted: #6c757d;
+    --glass: rgba(255,255,255,0.7);
+    --blur: blur(20px);
+    --shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+  }
+  .card {
+    width: 1000px;
+    background: var(--glass);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    backdrop-filter: var(--blur);
+    animation: floatIn 1.2s ease;
+  }
+  header {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .photo {
+    width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.2);
+    display: grid; place-items: center; font-size: 30px; font-weight: 700;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    animation: glowPulse 3s infinite ease-in-out;
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+    50% { box-shadow: 0 0 35px rgba(255,255,255,0.6); }
+  }
+  h1 { font-size: 30px; margin-bottom: 5px; }
+  .muted { opacity: 0.8; }
+  .meta a { color: #fff; text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .right { text-align: right; }
+  .btn {
+    background: white; color: var(--primary); border: none; padding: 10px 20px; border-radius: 10px;
+    font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 8px;
+  }
+  .btn:hover { transform: scale(1.05); background: var(--secondary); color: white; }
+
+  .content {
+    display: grid; grid-template-columns: 1.5fr 1fr; padding: 30px 40px; gap: 30px;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 10px;
+    position: relative; display: inline-block;
+  }
+  .section-title::after {
+    content: ''; position: absolute; left: 0; bottom: -5px; width: 40%; height: 3px; background: var(--secondary);
+    border-radius: 10px; animation: lineSlide 2s infinite alternate;
+  }
+  @keyframes lineSlide {
+    from { width: 20%; }
+    to { width: 60%; }
+  }
+  .project, .achievement, .education, .skill {
+    margin-bottom: 18px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.5);
+    transition: all 0.4s ease; transform: rotateY(0deg);
+  }
+  .project:hover, .achievement:hover, .education:hover, .skill:hover {
+    transform: scale(1.03) rotateY(3deg);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .skill .bar {
+    background: rgba(0,0,0,0.1); height: 10px; border-radius: 10px; overflow: hidden; margin-top: 6px;
+  }
+  .skill .fill {
+    height: 100%; background: linear-gradient(90deg,var(--primary),var(--secondary)); border-radius: 10px;
+    width: 0; transition: width 1s ease-out;
+  }
+  .skill[data-skill='90'] .fill { width: 90%; }
+  .skill[data-skill='80'] .fill { width: 80%; }
+  .skill[data-skill='70'] .fill { width: 70%; }
+
+  @keyframes floatIn { from { opacity: 0; transform: translateY(20px) rotateX(10deg);} to { opacity: 1; transform: none; } }
+
+  @media(max-width:900px){ .content{ grid-template-columns: 1fr; } header{flex-direction:column; text-align:center;} .right{text-align:center;} }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <div class="photo">NR</div>
+    <div>
+      <h1>Namieetha R</h1>
+      <div class="muted">UI & UX enthusiast— Trichy</div>
+      <div class="meta">📞 +91 63839 27255 • ✉️ <a href="mailto:namieetharaja@gmail.com">namieetharaja@gmail.com</a></div>
+      <div class="meta"><a href="https://www.linkedin.com/in/namieetha26/" target="_blank">LinkedIn</a> • <a href="https://github.com/Namieetha-R" target="_blank">GitHub</a></div>
+    </div>
+    <div class="right">
+      <button class="btn" onclick="window.print()">📄 Save / Print</button>
+    </div>
+  </header>
+
+  <div class="content">
+    <main>
+      <div class="section-title">Objective</div>
+      <p>To obtain a position in a forward-thinking organization where I can apply my technical and analytical skills to contribute to innovative IoT and AI-based projects.</p>
+
+      <div class="section-title" style="margin-top:20px;">Projects</div>
+      <div class="project"><strong>IoT Edge Fire Detection System</strong><br><span>Developed a real-time IoT-based fire detection system using cloud and edge computing for instant alerts and analytics.</span></div>
+      <div class="project"><strong>AI Career Guidance Platform</strong><br><span>Created a web-based AI platform offering personalized student career suggestions based on user interests.</span></div>
+
+      <div class="section-title">Achievements</div>
+      <div class="achievement">🏆 Code Hunter — 1st Prize (Java)</div>
+      <div class="achievement">🎓 Paper Presentation — 1st Place (Sign-language to voice conversion)</div>
+    </main>
+
+    <aside>
+      <div class="section-title">Education</div>
+      <div class="education"><strong>K. Ramakrishnan College of Engineering</strong><br>B.Tech (2022–2026) — CGPA 8.06(Till sem-6)</div>
+      <div class="education"><strong>Higher Secondary</strong> — 79.67%</div>
+      <div class="education"><strong>Secondary</strong> — 75.4%</div>
+
+      <div class="section-title">Skills</div>
+      <div class="skill" data-skill="70"><strong>Java</strong><div class="bar"><div class="fill"></div></div></div>
+      <div class="skill" data-skill="80"><strong>HTML/CSS</strong><div class="bar"><div class="fill"></div></div></div>
+      <div class="skill" data-skill="70"><strong>SQL/MongoDB</strong><div class="bar"><div class="fill"></div></div></div>
+
+      <div class="section-title">Certifications</div>
+      <p>Microsoft Azure (Cloud Computing)<br>NPTEL (Cloud Computing)<br>MongoDB University (Intro to MongoDB)</p>
+
+      <div class="section-title">Languages</div>
+      <p>Tamil, English</p>
+    </aside>
+  </div>
+</div>
+<script>
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('.fill').forEach((el)=>{
+      const width = el.parentElement.parentElement.dataset.skill;
+      el.style.width = width+'%';
+    });
+  });
+</script>
+</body>
+</html>
